@@ -8,8 +8,6 @@
 
 using namespace lab3::body;
 
-
-
 TEST_CASE("Sphere volume", "[sphere]")
 {
     Sphere sphere(2.0, 3.0);
@@ -37,8 +35,6 @@ TEST_CASE("Sphere description", "[sphere]")
 
     REQUIRE(sphere.description().find("Sphere") != std::string::npos);
 }
-
-
 
 TEST_CASE("Box volume", "[box]")
 {
@@ -68,8 +64,6 @@ TEST_CASE("Box description", "[box]")
     REQUIRE(box.description().find("Box") != std::string::npos);
 }
 
-
-
 TEST_CASE("Cylinder volume", "[cylinder]")
 {
     Cylinder cylinder(2.0, 3.0, 4.0);
@@ -98,8 +92,6 @@ TEST_CASE("Cylinder description", "[cylinder]")
     REQUIRE(cylinder.description().find("Cylinder") != std::string::npos);
 }
 
-
-
 TEST_CASE("Sphere rejects invalid parameters", "[validation]")
 {
     REQUIRE_THROWS_AS(Sphere(0.0, 2.0), std::invalid_argument);
@@ -122,9 +114,6 @@ TEST_CASE("Cylinder rejects invalid parameters", "[validation]")
     REQUIRE_THROWS_AS(Cylinder(2.0, -1.0, 3.0), std::invalid_argument);
     REQUIRE_THROWS_AS(Cylinder(2.0, 3.0, 0.0), std::invalid_argument);
 }
-
-
-
 
 TEST_CASE("Empty world", "[world]")
 {
@@ -217,8 +206,5 @@ TEST_CASE("World rejects null body", "[world]")
 {
     World world;
 
-    REQUIRE_THROWS_AS(
-        world.add(std::unique_ptr<RigidBody>{}),
-        std::invalid_argument
-    );
+    REQUIRE_THROWS_AS(world.add(std::unique_ptr<RigidBody>{}), std::invalid_argument);
 }
