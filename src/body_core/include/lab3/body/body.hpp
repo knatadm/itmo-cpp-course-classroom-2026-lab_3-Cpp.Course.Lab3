@@ -1,12 +1,15 @@
 
 #pragma once
 
+#include <cstddef>
 #include <memory>
 #include <string>
 #include <vector>
 
 namespace lab3::body
 {
+
+std::string format_number(double value, int precision = 15);
 
 class RigidBody
 {

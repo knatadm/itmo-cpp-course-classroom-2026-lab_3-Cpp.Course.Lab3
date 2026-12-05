@@ -1,8 +1,9 @@
-
 #include "lab3/body/body.hpp"
 
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -12,6 +13,8 @@ namespace lab3::body
 
 namespace
 {
+
+constexpr double pi = 3.14159265358979323846;
 
 double check_positive(double value, const char* name)
 {
@@ -25,6 +28,21 @@ double check_positive(double value, const char* name)
 
 } // namespace
 
+std::string format_number(double value, int precision)
+{
+    std::ostringstream out;
+    out << std::setprecision(precision) << value;
+    std::string text = out.str();
+
+    const bool is_plain_number = text.find_first_of(".eEn") == std::string::npos;
+    if (is_plain_number)
+    {
+        text += ".0";
+    }
+
+    return text;
+}
+
 double RigidBody::mass() const
 {
     return volume() * density();
@@ -37,7 +55,6 @@ Sphere::Sphere(double radius, double density)
 
 double Sphere::volume() const
 {
-    constexpr double pi = 3.14159265358979323846;
     return (4.0 / 3.0) * pi * radius_ * radius_ * radius_;
 }
 
@@ -48,7 +65,7 @@ double Sphere::density() const
 
 std::string Sphere::description() const
 {
-    return "Sphere: radius = " + std::to_string(radius_) + ", density = " + std::to_string(density_);
+    return "Sphere: r=" + format_number(radius_) + ", density=" + format_number(density_);
 }
 
 Box::Box(double width, double height, double depth, double density)
@@ -69,8 +86,8 @@ double Box::density() const
 
 std::string Box::description() const
 {
-    return "Box: width = " + std::to_string(width_) + ", height = " + std::to_string(height_) +
-           ", depth = " + std::to_string(depth_) + ", density = " + std::to_string(density_);
+    return "Parallelepiped: " + format_number(width_) + "x" + format_number(height_) + "x" + format_number(depth_) +
+           ", density=" + format_number(density_);
 }
 
 Cylinder::Cylinder(double radius, double height, double density)
@@ -81,7 +98,6 @@ Cylinder::Cylinder(double radius, double height, double density)
 
 double Cylinder::volume() const
 {
-    constexpr double pi = 3.14159265358979323846;
     return pi * radius_ * radius_ * height_;
 }
 
@@ -92,8 +108,8 @@ double Cylinder::density() const
 
 std::string Cylinder::description() const
 {
-    return "Cylinder: radius = " + std::to_string(radius_) + ", height = " + std::to_string(height_) +
-           ", density = " + std::to_string(density_);
+    return "Cylinder: r=" + format_number(radius_) + ", height=" + format_number(height_) +
+           ", density=" + format_number(density_);
 }
 
 void World::add(std::unique_ptr<RigidBody> body)
