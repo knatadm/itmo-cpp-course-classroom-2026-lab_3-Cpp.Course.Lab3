@@ -1,4 +1,3 @@
-
 #include "lab3/body/body.hpp"
 
 #include <fstream>
@@ -12,6 +11,7 @@
 using namespace lab3::body;
 
 const std::string FILE_NAME = "bodies.txt";
+constexpr int FILE_PRECISION = 17;
 
 double parse_number(const char* text)
 {
@@ -147,9 +147,10 @@ int main(int argc, char** argv)
 
                 world.add(std::make_unique<Sphere>(radius, density));
 
-                data = "sphere " + std::to_string(radius) + " " + std::to_string(density);
+                data = "sphere " + format_number(radius, FILE_PRECISION) + " " + format_number(density, FILE_PRECISION);
 
-                std::cout << "Added sphere: r=" << radius << ", density=" << density << '\n';
+                std::cout << "Added sphere: r=" << format_number(radius) << ", density=" << format_number(density)
+                          << '\n';
             }
             else if (type == "box")
             {
@@ -165,11 +166,11 @@ int main(int argc, char** argv)
 
                 world.add(std::make_unique<Box>(width, height, depth, density));
 
-                data = "box " + std::to_string(width) + " " + std::to_string(height) + " " + std::to_string(depth) +
-                       " " + std::to_string(density);
+                data = "box " + format_number(width, FILE_PRECISION) + " " + format_number(height, FILE_PRECISION) +
+                       " " + format_number(depth, FILE_PRECISION) + " " + format_number(density, FILE_PRECISION);
 
-                std::cout << "Added parallelepiped: " << width << "x" << height << "x" << depth
-                          << ", density=" << density << '\n';
+                std::cout << "Added parallelepiped: " << format_number(width) << "x" << format_number(height) << "x"
+                          << format_number(depth) << ", density=" << format_number(density) << '\n';
             }
             else if (type == "cylinder")
             {
@@ -184,10 +185,11 @@ int main(int argc, char** argv)
 
                 world.add(std::make_unique<Cylinder>(radius, height, density));
 
-                data =
-                    "cylinder " + std::to_string(radius) + " " + std::to_string(height) + " " + std::to_string(density);
+                data = "cylinder " + format_number(radius, FILE_PRECISION) + " " +
+                       format_number(height, FILE_PRECISION) + " " + format_number(density, FILE_PRECISION);
 
-                std::cout << "Added cylinder: r=" << radius << ", height=" << height << ", density=" << density << '\n';
+                std::cout << "Added cylinder: r=" << format_number(radius) << ", height=" << format_number(height)
+                          << ", density=" << format_number(density) << '\n';
             }
             else
             {

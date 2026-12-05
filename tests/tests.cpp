@@ -2,7 +2,7 @@
 
 #include "lab3/body/body.hpp"
 
-#include <limits> 
+#include <limits>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -29,7 +29,6 @@ TEST_CASE("Sphere mass", "[sphere]")
 
     REQUIRE(sphere.mass() == Catch::Approx(100.531).epsilon(0.001));
 }
-
 
 TEST_CASE("Sphere description", "[sphere]")
 {
@@ -59,7 +58,6 @@ TEST_CASE("Box mass", "[box]")
     REQUIRE(box.mass() == 120.0);
 }
 
-
 TEST_CASE("Box description", "[box]")
 {
     Box box(2.0, 2.0, 2.0, 1.0);
@@ -88,14 +86,12 @@ TEST_CASE("Cylinder mass", "[cylinder]")
     REQUIRE(cylinder.mass() == Catch::Approx(150.796).epsilon(0.001));
 }
 
-
 TEST_CASE("Cylinder description", "[cylinder]")
 {
     Cylinder cylinder(2.0, 3.0, 4.5);
 
     REQUIRE(cylinder.description() == "Cylinder: r=2.0, height=3.0, density=4.5");
 }
-
 
 TEST_CASE("format_number", "[format]")
 {
@@ -126,7 +122,7 @@ TEST_CASE("Cylinder rejects invalid parameters", "[validation]")
     REQUIRE_THROWS_AS(Cylinder(0.0, 2.0, 3.0), std::invalid_argument);
     REQUIRE_THROWS_AS(Cylinder(2.0, -1.0, 3.0), std::invalid_argument);
     REQUIRE_THROWS_AS(Cylinder(2.0, 3.0, 0.0), std::invalid_argument);
-    REQUIRE_THROWS_AS(Cylinder(2.0, 3.0, -1.0), std::invalid_argument); 
+    REQUIRE_THROWS_AS(Cylinder(2.0, 3.0, -1.0), std::invalid_argument);
 }
 
 // ДОБАВЛЕНО: тест на inf/nan (check_positive их отсекает)
@@ -235,7 +231,6 @@ TEST_CASE("World rejects null body", "[world]")
     REQUIRE_THROWS_AS(world.add(std::unique_ptr<RigidBody>{}), std::invalid_argument);
 }
 
-
 TEST_CASE("World with mixed bodies matches assignment example", "[world]")
 {
     World world;
@@ -253,7 +248,6 @@ TEST_CASE("World with mixed bodies matches assignment example", "[world]")
     REQUIRE(world.min_volume() == Catch::Approx(4.189).epsilon(0.001));
     REQUIRE(world.max_volume() == Catch::Approx(8.0));
 }
-
 
 TEST_CASE("World keeps insertion order", "[world]")
 {
