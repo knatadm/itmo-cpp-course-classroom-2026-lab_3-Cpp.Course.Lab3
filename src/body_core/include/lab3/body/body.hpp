@@ -10,7 +10,7 @@ namespace lab3::body
 
 class RigidBody
 {
-public:
+  public:
     virtual ~RigidBody() = default;
 
     virtual double volume() const = 0;
@@ -20,60 +20,54 @@ public:
     virtual std::string description() const = 0;
 };
 
-
 class Sphere : public RigidBody
 {
-public:
+  public:
     Sphere(double radius, double density);
 
     double volume() const override;
     double density() const override;
     std::string description() const override;
 
-private:
+  private:
     double radius_;
     double density_;
 };
 
-
-
 class Box : public RigidBody
 {
-public:
+  public:
     Box(double width, double height, double depth, double density);
 
     double volume() const override;
     double density() const override;
     std::string description() const override;
 
-private:
+  private:
     double width_;
     double height_;
     double depth_;
     double density_;
 };
 
-
-
 class Cylinder : public RigidBody
 {
-public:
+  public:
     Cylinder(double radius, double height, double density);
 
     double volume() const override;
     double density() const override;
     std::string description() const override;
 
-private:
+  private:
     double radius_;
     double height_;
     double density_;
 };
 
-
 class World
 {
-public:
+  public:
     void add(std::unique_ptr<RigidBody> body);
 
     std::size_t count() const;
@@ -92,7 +86,7 @@ public:
 
     const std::vector<std::unique_ptr<RigidBody>>& bodies() const;
 
-private:
+  private:
     std::vector<std::unique_ptr<RigidBody>> bodies_;
 };
 

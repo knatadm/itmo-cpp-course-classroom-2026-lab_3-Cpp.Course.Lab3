@@ -2,8 +2,8 @@
 #include "lab3/body/body.hpp"
 
 #include <fstream>
-#include <iostream>
 #include <iomanip>
+#include <iostream>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -12,7 +12,6 @@
 using namespace lab3::body;
 
 const std::string FILE_NAME = "bodies.txt";
-
 
 double parse_number(const char* text)
 {
@@ -28,7 +27,6 @@ double parse_number(const char* text)
 
     return number;
 }
-
 
 void load_world(World& world)
 {
@@ -72,9 +70,7 @@ void load_world(World& world)
                 throw std::runtime_error("Invalid data in file");
             }
 
-            world.add(
-                std::make_unique<Box>(width, height, depth, density)
-            );
+            world.add(std::make_unique<Box>(width, height, depth, density));
         }
         else if (type == "cylinder")
         {
@@ -87,9 +83,7 @@ void load_world(World& world)
                 throw std::runtime_error("Invalid data in file");
             }
 
-            world.add(
-                std::make_unique<Cylinder>(radius, height, density)
-            );
+            world.add(std::make_unique<Cylinder>(radius, height, density));
         }
         else
         {
@@ -105,7 +99,6 @@ void load_world(World& world)
     }
 }
 
-
 void save_body(const std::string& data)
 {
     std::ofstream file(FILE_NAME, std::ios::app);
@@ -117,7 +110,6 @@ void save_body(const std::string& data)
 
     file << data << '\n';
 }
-
 
 int main(int argc, char** argv)
 {
@@ -147,9 +139,7 @@ int main(int argc, char** argv)
             {
                 if (argc != 5)
                 {
-                    throw std::invalid_argument(
-                        "Usage: add sphere RADIUS DENSITY"
-                    );
+                    throw std::invalid_argument("Usage: add sphere RADIUS DENSITY");
                 }
 
                 double radius = parse_number(argv[3]);
@@ -157,19 +147,15 @@ int main(int argc, char** argv)
 
                 world.add(std::make_unique<Sphere>(radius, density));
 
-                data = "sphere " + std::to_string(radius)
-                    + " " + std::to_string(density);
+                data = "sphere " + std::to_string(radius) + " " + std::to_string(density);
 
-                std::cout << "Added sphere: r=" << radius
-                          << ", density=" << density << '\n';
+                std::cout << "Added sphere: r=" << radius << ", density=" << density << '\n';
             }
             else if (type == "box")
             {
                 if (argc != 7)
                 {
-                    throw std::invalid_argument(
-                        "Usage: add box WIDTH HEIGHT DEPTH DENSITY"
-                    );
+                    throw std::invalid_argument("Usage: add box WIDTH HEIGHT DEPTH DENSITY");
                 }
 
                 double width = parse_number(argv[3]);
@@ -177,47 +163,31 @@ int main(int argc, char** argv)
                 double depth = parse_number(argv[5]);
                 double density = parse_number(argv[6]);
 
-                world.add(
-                    std::make_unique<Box>(
-                        width, height, depth, density
-                    )
-                );
+                world.add(std::make_unique<Box>(width, height, depth, density));
 
-                data = "box " + std::to_string(width)
-                    + " " + std::to_string(height)
-                    + " " + std::to_string(depth)
-                    + " " + std::to_string(density);
+                data = "box " + std::to_string(width) + " " + std::to_string(height) + " " + std::to_string(depth) +
+                       " " + std::to_string(density);
 
-                std::cout << "Added parallelepiped: "
-                          << width << "x" << height << "x" << depth
+                std::cout << "Added parallelepiped: " << width << "x" << height << "x" << depth
                           << ", density=" << density << '\n';
             }
             else if (type == "cylinder")
             {
                 if (argc != 6)
                 {
-                    throw std::invalid_argument(
-                        "Usage: add cylinder RADIUS HEIGHT DENSITY"
-                    );
+                    throw std::invalid_argument("Usage: add cylinder RADIUS HEIGHT DENSITY");
                 }
 
                 double radius = parse_number(argv[3]);
                 double height = parse_number(argv[4]);
                 double density = parse_number(argv[5]);
 
-                world.add(
-                    std::make_unique<Cylinder>(
-                        radius, height, density
-                    )
-                );
+                world.add(std::make_unique<Cylinder>(radius, height, density));
 
-                data = "cylinder " + std::to_string(radius)
-                    + " " + std::to_string(height)
-                    + " " + std::to_string(density);
+                data =
+                    "cylinder " + std::to_string(radius) + " " + std::to_string(height) + " " + std::to_string(density);
 
-                std::cout << "Added cylinder: r=" << radius
-                          << ", height=" << height
-                          << ", density=" << density << '\n';
+                std::cout << "Added cylinder: r=" << radius << ", height=" << height << ", density=" << density << '\n';
             }
             else
             {
@@ -241,8 +211,7 @@ int main(int argc, char** argv)
 
                 for (std::size_t i = 0; i < bodies.size(); ++i)
                 {
-                    std::cout << i + 1 << ". "
-                              << bodies[i]->description() << '\n';
+                    std::cout << i + 1 << ". " << bodies[i]->description() << '\n';
                 }
             }
             else
@@ -273,4 +242,3 @@ int main(int argc, char** argv)
 
     return 0;
 }
-

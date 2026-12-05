@@ -17,9 +17,7 @@ double check_positive(double value, const char* name)
 {
     if (!std::isfinite(value) || value <= 0.0)
     {
-        throw std::invalid_argument(
-            std::string(name) + " must be positive and finite"
-        );
+        throw std::invalid_argument(std::string(name) + " must be positive and finite");
     }
 
     return value;
@@ -27,16 +25,13 @@ double check_positive(double value, const char* name)
 
 } // namespace
 
-
 double RigidBody::mass() const
 {
     return volume() * density();
 }
 
-
 Sphere::Sphere(double radius, double density)
-    : radius_(check_positive(radius, "Radius")),
-      density_(check_positive(density, "Density"))
+    : radius_(check_positive(radius, "Radius")), density_(check_positive(density, "Density"))
 {
 }
 
@@ -53,16 +48,12 @@ double Sphere::density() const
 
 std::string Sphere::description() const
 {
-    return "Sphere: radius = " + std::to_string(radius_)
-        + ", density = " + std::to_string(density_);
+    return "Sphere: radius = " + std::to_string(radius_) + ", density = " + std::to_string(density_);
 }
 
-
 Box::Box(double width, double height, double depth, double density)
-    : width_(check_positive(width, "Width")),
-      height_(check_positive(height, "Height")),
-      depth_(check_positive(depth, "Depth")),
-      density_(check_positive(density, "Density"))
+    : width_(check_positive(width, "Width")), height_(check_positive(height, "Height")),
+      depth_(check_positive(depth, "Depth")), density_(check_positive(density, "Density"))
 {
 }
 
@@ -78,16 +69,12 @@ double Box::density() const
 
 std::string Box::description() const
 {
-    return "Box: width = " + std::to_string(width_)
-        + ", height = " + std::to_string(height_)
-        + ", depth = " + std::to_string(depth_)
-        + ", density = " + std::to_string(density_);
+    return "Box: width = " + std::to_string(width_) + ", height = " + std::to_string(height_) +
+           ", depth = " + std::to_string(depth_) + ", density = " + std::to_string(density_);
 }
 
-
 Cylinder::Cylinder(double radius, double height, double density)
-    : radius_(check_positive(radius, "Radius")),
-      height_(check_positive(height, "Height")),
+    : radius_(check_positive(radius, "Radius")), height_(check_positive(height, "Height")),
       density_(check_positive(density, "Density"))
 {
 }
@@ -105,9 +92,8 @@ double Cylinder::density() const
 
 std::string Cylinder::description() const
 {
-    return "Cylinder: radius = " + std::to_string(radius_)
-        + ", height = " + std::to_string(height_)
-        + ", density = " + std::to_string(density_);
+    return "Cylinder: radius = " + std::to_string(radius_) + ", height = " + std::to_string(height_) +
+           ", density = " + std::to_string(density_);
 }
 
 void World::add(std::unique_ptr<RigidBody> body)
